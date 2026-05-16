@@ -52,12 +52,7 @@ public class PlatformImpl implements Platform {
             if (!modID.equals("minecraft")) {
                 providers.add(new Pair<>(modID, new Pack.ResourcesSupplier() {
                     @Override
-                    public @NonNull PackResources openPrimary(@NonNull String s) {
-                        return new AutoMetadataPathPackResources(s, "global", path, type);
-                    }
-
-                    @Override
-                    public @NonNull PackResources openFull(@NonNull String s, Pack.@NonNull Info info) {
+                    public @NonNull PackResources open(@NonNull String s) {
                         return new AutoMetadataPathPackResources(s, "global", path, type);
                     }
                 }));

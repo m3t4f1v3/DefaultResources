@@ -68,7 +68,7 @@ public class AutoMetadataFilePackResources extends AutoMetadataPathPackResources
                     }
                 }
                 if (!namespace.isEmpty()) {
-                    if (ResourceLocation.isValidNamespace(namespace)) {
+                    if (ResourceLocation.isValidResourceLocation(namespace)) {
                         set.add(namespace);
                     } else {
                         DefaultResources.LOGGER.warn(AutoMetadataFilePackResources.class.getSimpleName()+": Non [a-z0-9_.-] character in namespace {} in pack {}, ignoring", namespace, this.path);

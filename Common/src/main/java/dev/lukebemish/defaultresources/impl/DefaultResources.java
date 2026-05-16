@@ -115,12 +115,7 @@ public class DefaultResources {
     public static Pack.ResourcesSupplier wrap(Function<String, PackResources> function) {
         return new Pack.ResourcesSupplier() {
             @Override
-            public @NonNull PackResources openPrimary(String string) {
-                return function.apply(string);
-            }
-
-            @Override
-            public @NonNull PackResources openFull(String string, Pack.Info info) {
+            public @NonNull PackResources open(String string) {
                 return function.apply(string);
             }
         };

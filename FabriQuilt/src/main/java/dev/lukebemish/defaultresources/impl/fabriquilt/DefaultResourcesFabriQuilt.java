@@ -10,6 +10,7 @@ import dev.lukebemish.defaultresources.impl.DefaultResources;
 import dev.lukebemish.defaultresources.impl.Services;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.SharedConstants;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
@@ -49,11 +50,10 @@ public class DefaultResourcesFabriQuilt implements ModInitializer {
             for (var pair : packs) {
                 Pack.Info info = new Pack.Info(
                     Component.literal("Global Resources - "+pair.getFirst()),
-                    PackCompatibility.COMPATIBLE,
-                    FeatureFlagSet.of(),
-                    List.of()
+                    SharedConstants.getCurrentVersion().getPackVersion(PackType.SERVER_DATA),
+                    FeatureFlagSet.of()
                 );
-                out.add(pair.getSecond().openFull(pair.getFirst(), info));
+                out.add(pair.getSecond().open(pair.getFirst()));
             }
             return out;
         });

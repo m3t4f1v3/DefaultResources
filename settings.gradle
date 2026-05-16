@@ -6,7 +6,11 @@ pluginManagement {
         }
 
         maven {
-            url = 'https://maven.neoforged.net'
+            url = 'https://maven.neoforged.net/snapshots/'
+        }
+        
+        maven {
+            url = 'https://maven.neoforged.net/releases/'
         }
 
         maven {
